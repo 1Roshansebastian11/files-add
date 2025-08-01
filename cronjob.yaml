@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: time-cronjob
+spec:
+  schedule: "*/1 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: time-container
+            image: busybox
+            command:
+            - /bin/sh
+            - -c
+            - "date >> /data/time.log"
+            volumeMounts:
+            - name: time-volume
+              mountPath: /data
+          restartPolicy: OnFailure
+          volumes:
+          - name: time-volume
+            emptyDir: {}

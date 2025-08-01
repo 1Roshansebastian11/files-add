@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: date-job
+spec:
+  template:
+    spec:
+      containers:
+      - name: date-container
+        image: busybox
+        command: ["bin/sh", "-c", "date"]
+      restartPolicy: Never
+  backoffLimit: 2

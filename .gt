@@ -1,0 +1,9 @@
+#!/bin/bash
+echo "enter .gt"
+read file
+if [ -e "$file" ]; then
+   echo "file exists."
+else
+   echo "file does not exists."
+fi
+

@@ -1,0 +1,13 @@
+#!/bin/bash
+echo "choose an option"
+echo "1. calender"
+echo "2. date"
+echo "3. who is logged in"
+read choice
+
+case $choice in
+  1) cal ;;
+  2) date ;;
+  3) who ;;
+  *) echo "invalid choice" ;;
+esac
